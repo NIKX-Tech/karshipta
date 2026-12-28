@@ -288,6 +288,31 @@ export { default as ConfirmDialog } from './components/confirm-dialog.svelte';
 // its own dialog content without duplicating that mechanics, which this
 // package's own README already asks consumers not to do by forking source.
 export { default as Dialog } from './components/ui/dialog.svelte';
+// Same category as Dialog above, for the left/right rail's mobile
+// replacement: a left-anchored full-modal drawer, or a bottom sheet that
+// (unlike Dialog) never dims the map and can suppress its own
+// outside-tap-to-collapse so a map-click-driven tab (Control/Mission/
+// Zones) keeps every tap reaching the map. Pure mechanics, no app-shell
+// opinion - which tabs/labels/content it wraps stays per-app (see this
+// console's own left-rail-ui.svelte.ts/right-panel-ui.svelte.ts for that
+// pattern, deliberately not exported here either). The "only one mobile
+// surface open at once" coordination itself is NOT per-app, though - see
+// mobileSurfaceUi's own export below for why.
+export { default as EdgeSheet } from './components/ui/edge-sheet.svelte';
+// The title/close-button row every EdgeSheet consumer in this app uses -
+// not baked into EdgeSheet itself (not every consumer wants one, e.g. a
+// sheet whose own peek snippet already serves as the header), but every
+// sheet that does should render pixel-identically rather than each
+// consumer hand-rolling its own slightly-different padding/button size.
+export { default as SheetHeader } from './components/ui/sheet-header.svelte';
+// Exported (unlike left-rail-ui.svelte.ts/right-panel-ui.svelte.ts above)
+// because ThemeToggle/UnitsToggle above already hard-depend on this exact
+// instance internally (AboutDialog too, though it isn't itself exported -
+// no consuming app uses it yet) - a consuming app's own ward/drawer
+// sheets need to share it too, not a separate copy, or the two can never
+// coordinate with each other. See this module's own doc comment for the
+// real bug this fixes.
+export { mobileSurfaceUi, type MobileSurface } from './mobile-surface-ui.svelte';
 // ZonesTab and MissionTab (which composes FleetMissionWizard/List/Row) are
 // self-contained, store-driven content panels, the same category as
 // WardTelemetryTab/WardControlTab/CommandPanel above - not app-shell
